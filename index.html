@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nailzz by Chiaa | Acrilico &amp; Nail Art a Melito di Napoli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF7F3',
+                        cream: '#F3ECE4',
+                        nude: {
+                            soft: '#EADFD4',
+                            DEFAULT: '#D5C2B1',
+                            deep: '#9C7F6B',
+                            ink: '#2D2522',
+                            muted: '#695C55'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Caveat"', 'cursive'],
+                        display: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background:
+                radial-gradient(circle at 15% 8%, rgba(234, 223, 212, 0.85) 0%, transparent 45%),
+                radial-gradient(circle at 88% 22%, rgba(213, 194, 177, 0.45) 0%, transparent 42%),
+                linear-gradient(180deg, #FCF9F6 0%, #F4ECE3 55%, #FAF7F3 100%);
+            color: #2D2522;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Bordo perla minimalista (rect e circle) */
+        .pearl-frame {
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 28px;
+            padding: 10px;
+            box-shadow: 0 18px 40px -18px rgba(45, 37, 34, 0.25);
+        }
+        .pearl-frame::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border-radius: 34px;
+            background:
+                radial-gradient(circle, #FFFFFF 58%, #D5C2B1 66%, transparent 72%) 0 0 / 16px 16px repeat;
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 10px;
+            pointer-events: none;
+        }
+
+        .pearl-circle {
+            position: relative;
+            border-radius: 9999px;
+            padding: 10px;
+            background: #FFFFFF;
+            box-shadow: 0 16px 36px -16px rgba(45, 37, 34, 0.24);
+        }
+        .pearl-circle::before {
+            content: '';
+            position: absolute;
+            inset: -7px;
+            border-radius: 9999px;
+            background:
+                radial-gradient(circle, #FFFFFF 58%, #D5C2B1 66%, transparent 72%) 0 0 / 16px 16px repeat;
+            -webkit-mask:
+                linear-gradient(#000 0 0) content-box,
+                linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 10px;
+            pointer-events: none;
+        }
+
+        .pearl-menu-card {
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 26px;
+            border: 2px solid #9C7F6B;
+            box-shadow:
+                0 0 0 7px #FAF7F3,
+                0 0 0 9px #EADFD4,
+                0 18px 36px -20px rgba(45, 37, 34, 0.25);
+        }
+
+        .screenshot-crop {
+            transform: scale(1.22);
+            transform-origin: center center;
+        }
+
+        .hand-flipped {
+            transform: scaleX(-1);
+        }
+
+        .pill-chip {
+            transition: all 0.2s ease;
+        }
+        .pill-chip.active {
+            background-color: #2D2522;
+            color: #FAF7F3;
+            border-color: #2D2522;
+            box-shadow: 0 8px 20px -10px rgba(45, 37, 34, 0.65);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-nude-soft selection:text-nude-ink">
+
+    <!-- 1. TOP HEADER STICKY -->
+    <header class="sticky top-0 z-50 backdrop-blur-md bg-ivory/85 border-b border-nude/50">
+        <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between">
+            <a href="#" class="font-script text-3xl font-bold text-nude-ink tracking-tight leading-none">
+                Nailzz by Chiaa
+            </a>
+            <div class="flex items-center gap-2">
+                <label for="photo-upload-input" title="Carica le tue foto in anteprima"
+                       class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border border-nude text-nude-ink hover:bg-cream cursor-pointer transition-colors">
+                    <i data-lucide="image-plus" class="w-4 h-4"></i>
+                </label>
+                <input id="photo-upload-input" type="file" accept="image/*" multiple class="hidden">
+                <a href="#book"
+                   class="px-5 py-2 rounded-full bg-nude-ink text-ivory text-xs font-semibold tracking-wide hover:bg-nude-deep transition-colors shadow-sm">
+                    Prenota
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 pb-20">
+
+        <!-- 2. HERO -->
+        <section class="pt-7 pb-10 text-center">
+            <h1 class="font-display text-4xl sm:text-[42px] font-bold text-nude-ink tracking-tight leading-none">
+                Ciao, sono
+            </h1>
+            <p class="font-script text-6xl font-bold text-nude-deep -mt-1 mb-5 leading-none">
+                Chiara
+            </p>
+
+            <!-- Foto centrale con bordo perla -->
+            <div class="pearl-frame mx-auto w-[275px] aspect-[4/5] overflow-hidden mb-5">
+                <div class="w-full h-full rounded-[20px] overflow-hidden bg-cream">
+                    <img id="hero-photo"
+                         data-photo-key="IMG_4662.jpg"
+                         src="./IMG_4662.jpg"
+                         alt="Set acrilico Nailzz by Chiaa"
+                         class="w-full h-full object-cover screenshot-crop transition-transform duration-500">
+                </div>
+            </div>
+
+            <!-- 3 mini-card fotografiche -->
+            <div class="grid grid-cols-3 gap-2.5 mb-6">
+                <button type="button" data-preset="lime"
+                        class="mini-card bg-white p-1.5 rounded-2xl border border-nude/70 shadow-sm hover:-translate-y-0.5 transition-all">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-cream">
+                        <img data-photo-key="IMG_4660.jpg" src="./IMG_4660.jpg" alt="Verde lime 3D"
+                             class="w-full h-full object-cover screenshot-crop">
+                    </div>
+                </button>
+                <button type="button" data-preset="fiocchi"
+                        class="mini-card bg-white p-1.5 rounded-2xl border border-nude/70 shadow-sm hover:-translate-y-0.5 transition-all">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-cream">
+                        <img data-photo-key="IMG_4661.jpg" src="./IMG_4661.jpg" alt="Nude e fiocchi"
+                             class="w-full h-full object-cover screenshot-crop">
+                    </div>
+                </button>
+                <button type="button" data-preset="french"
+                        class="mini-card bg-white p-1.5 rounded-2xl border border-nude/70 shadow-sm hover:-translate-y-0.5 transition-all">
+                    <div class="aspect-square rounded-xl overflow-hidden bg-cream">
+                        <img data-photo-key="IMG_4663.jpg" src="./IMG_4663.jpg" alt="French ondulato"
+                             class="w-full h-full object-cover screenshot-crop">
+                    </div>
+                </button>
+            </div>
+
+            <p class="text-sm text-nude-ink font-medium leading-relaxed">
+                Unghie in acrilico a Melito di Napoli.
+            </p>
+            <p class="text-sm text-nude-muted leading-relaxed mb-6">
+                Scegli il set, provalo sulla mano e scrivimi.
+            </p>
+
+            <!-- CTA -->
+            <div class="flex items-center justify-center gap-3">
+                <a href="#set-builder"
+                   class="px-7 py-3.5 rounded-full bg-nude-ink text-ivory text-sm font-semibold shadow-md hover:bg-nude-deep transition-colors">
+                    Scegli il set
+                </a>
+                <button id="flip-hand-btn" type="button"
+                        class="px-6 py-3.5 rounded-full bg-white text-nude-ink border border-nude-deep text-sm font-semibold hover:bg-cream transition-colors inline-flex items-center gap-1.5">
+                    <i data-lucide="rotate-cw" class="w-4 h-4"></i>
+                    <span>Gira</span>
+                </button>
+            </div>
+            <p id="upload-feedback" class="text-[11px] text-nude-muted mt-3">
+                Puoi caricare le tue foto (IMG_4662.jpg, IMG_4663.jpg, ecc.) dall'icona in alto.
+            </p>
+        </section>
+
+        <!-- 3. SELETTORE INTERATTIVO 'SCEGLI IL TUO SET' -->
+        <section id="set-builder" class="py-8 border-t border-nude/50">
+            <div class="mb-4">
+                <h2 class="font-display text-4xl font-bold text-nude-ink leading-[1.02]">
+                    Scegli il <br>tuo <span class="font-script text-5xl font-bold text-nude-deep">set</span>
+                </h2>
+                <p class="text-sm text-nude-muted mt-2">
+                    Tocca un set o un dito e appare sulla mano, dito per dito.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-12 gap-3 items-start">
+                <!-- Filtri Forma & Lunghezza -->
+                <div class="col-span-6 space-y-4">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-nude-muted mb-2">Forma</p>
+                        <div id="shape-filters" class="flex flex-wrap gap-1.5">
+                            <button type="button" data-shape="Coffin" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Coffin</button>
+                            <button type="button" data-shape="Mandorla" class="pill-chip active px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Mandorla</button>
+                            <button type="button" data-shape="Quadrata" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Quadrata</button>
+                            <button type="button" data-shape="Stiletto" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Stiletto</button>
+                            <button type="button" data-shape="Tonda" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Tonda</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-nude-muted mb-2">Lunghezza</p>
+                        <div id="length-filters" class="flex flex-wrap gap-1.5">
+                            <button type="button" data-length="Corta" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Corta</button>
+                            <button type="button" data-length="Media" class="pill-chip active px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Media</button>
+                            <button type="button" data-length="Lunga" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">Lunga</button>
+                            <button type="button" data-length="XL" class="pill-chip px-3 py-1.5 rounded-full text-xs font-medium bg-white border border-nude text-nude-ink">XL</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mano SVG Interattiva -->
+                <div class="col-span-6 relative bg-white/80 rounded-3xl border border-nude/70 p-2 shadow-sm overflow-hidden">
+                    <svg id="interactive-hand" viewBox="0 0 240 340" class="w-full h-auto transition-transform duration-300" role="img" aria-label="Mano interattiva per provare il set unghie">
+                        <defs>
+                            <linearGradient id="skinGrad" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#E7C6B0"/>
+                                <stop offset="100%" stop-color="#CFA489"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Braccio / Polso -->
+                        <path d="M98 340 C100 285, 102 252, 92 225 L168 225 C158 255, 160 292, 164 340 Z" fill="url(#skinGrad)"/>
+                        <!-- Palmo -->
+                        <path d="M84 228 C74 185, 80 155, 92 142 L166 142 C178 158, 179 194, 168 232 Z" fill="url(#skinGrad)"/>
+                        <!-- Pollice -->
+                        <path d="M166 218 C196 206, 220 182, 228 155 C231 144, 220 137, 212 146 C201 162, 184 178, 162 188 Z" fill="url(#skinGrad)"/>
+                        <!-- Mignolo -->
+                        <path d="M77 162 L66 118 C64 108, 80 106, 83 116 L95 156 Z" fill="url(#skinGrad)"/>
+                        <!-- Anulare -->
+                        <path d="M94 152 L88 86 C87 74, 106 73, 108 85 L114 148 Z" fill="url(#skinGrad)"/>
+                        <!-- Medio -->
+                        <path d="M114 148 L115 68 C115 55, 136 55, 136 68 L135 148 Z" fill="url(#skinGrad)"/>
+                        <!-- Indice -->
+                        <path d="M135 152 L146 84 C148 72, 167 75, 165 88 L155 156 Z" fill="url(#skinGrad)"/>
+
+                        <!-- Unghie cliccabili (aggiornate via JS) -->
+                        <g id="nails-layer" class="cursor-pointer"></g>
+                    </svg>
+
+                    <button id="active-set-badge" type="button"
+                            class="mt-1 w-full py-1.5 px-3 rounded-full bg-white border border-nude text-[11px] font-semibold text-nude-ink flex items-center justify-center gap-1.5 shadow-sm">
+                        <span id="active-set-dot" class="w-2.5 h-2.5 rounded-full bg-nude-deep"></span>
+                        <span id="active-set-label">Ciliegia</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preset / Set cliccabili -->
+            <div id="set-presets" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mt-4"></div>
+        </section>
+
+        <!-- 4. CHI C'È DIETRO NAILZZ -->
+        <section class="py-9 border-t border-nude/50 text-center">
+            <h2 class="font-display text-4xl font-bold text-nude-ink leading-[1.02] mb-6">
+                Chi c'è <br>dietro <span class="font-script text-5xl font-bold text-nude-deep">Nailzz</span>
+            </h2>
+
+            <div class="pearl-circle mx-auto w-[210px] h-[210px] overflow-hidden mb-6">
+                <div class="w-full h-full rounded-full overflow-hidden bg-cream">
+                    <img data-photo-key="IMG_4659.jpg" src="./IMG_4659.jpg" alt="Chiara - Nailzz by Chiaa"
+                         class="w-full h-full object-cover screenshot-crop">
+                </div>
+            </div>
+
+            <p class="font-script text-3xl font-bold text-nude-deep mb-2">
+                Le tue unghie, il tuo carattere.
+            </p>
+            <p class="text-sm text-nude-ink leading-relaxed mb-2">
+                Chiara lavora in acrilico a Melito di Napoli.
+            </p>
+            <p class="text-sm text-nude-muted leading-relaxed mb-5">
+                French colorate, pietre, fiori e disegni fatti a mano: guarda i lavori e scegli il tuo.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <span class="px-4 py-1.5 rounded-full bg-white border border-nude text-xs font-medium text-nude-ink">Melito di Napoli</span>
+                <span class="px-4 py-1.5 rounded-full bg-white border border-nude text-xs font-medium text-nude-ink">Acrilico</span>
+                <a href="https://instagram.com/nailzzbychiaa" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-1.5 rounded-full bg-white border border-nude text-xs font-medium text-nude-deep hover:bg-cream transition-colors">
+                    @nailzzbychiaa
+                </a>
+            </div>
+        </section>
+
+        <!-- 5. MENU INTERATTIVO CON BORDO PERLA -->
+        <section class="py-8 border-t border-nude/50">
+            <div class="mb-5">
+                <h2 class="font-display text-4xl font-bold text-nude-ink flex items-center gap-2">
+                    <span class="inline-block w-2 h-8 rounded-full bg-nude-ink"></span>
+                    <span class="font-script text-5xl font-bold text-nude-deep">menu</span>
+                </h2>
+                <p class="text-sm text-nude-muted mt-1">
+                    Tocca per aggiungere. Finisce tutto nel messaggio.
+                </p>
+            </div>
+
+            <div class="pearl-menu-card p-5 space-y-6">
+                <!-- Ricostruzione acrilico -->
+                <div>
+                    <h3 class="font-script text-3xl font-bold text-nude-deep border-b border-nude/60 pb-1.5 mb-2">
+                        Ricostruzione acrilico
+                    </h3>
+                    <div id="menu-acrylic" class="divide-y divide-nude/35"></div>
+                </div>
+
+                <!-- Ricostruzione in acrilico dual form -->
+                <div>
+                    <h3 class="font-script text-3xl font-bold text-nude-deep border-b border-nude/60 pb-1.5 mb-2">
+                        Ricostruzione in acrilico dual form
+                    </h3>
+                    <div id="menu-dualform" class="divide-y divide-nude/35"></div>
+                </div>
+
+                <!-- Altri servizi -->
+                <div>
+                    <h3 class="font-script text-3xl font-bold text-nude-deep border-b border-nude/60 pb-1.5 mb-2">
+                        Altri servizi
+                    </h3>
+                    <div id="menu-other" class="divide-y divide-nude/35"></div>
+                </div>
+
+                <!-- Aggiunte nail art -->
+                <div>
+                    <h3 class="font-script text-3xl font-bold text-nude-deep border-b border-nude/60 pb-1.5 mb-2">
+                        Aggiunte nail art
+                    </h3>
+                    <div id="menu-nailart" class="divide-y divide-nude/35"></div>
+                </div>
+
+                <!-- Riepilogo rapido servizi selezionati -->
+                <div class="pt-3 border-t border-nude flex items-center justify-between text-xs text-nude-muted">
+                    <span id="selected-services-count">0 servizi selezionati</span>
+                    <span id="selected-services-total" class="font-display text-base font-bold text-nude-ink">0€</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. PRENOTAZIONE (#book) -->
+        <section id="book" class="py-9 border-t border-nude/50">
+            <div class="mb-5">
+                <h2 class="font-display text-3xl font-bold text-nude-ink">
+                    Prenota il <span class="font-script text-4xl font-bold text-nude-deep">tuo posto</span>
+                </h2>
+                <p class="text-sm text-nude-muted mt-1">
+                    Le tue scelte sono già nel messaggio. Controlla e invia.
+                </p>
+            </div>
+
+            <form id="booking-form" class="pearl-menu-card p-5 space-y-4">
+                <div>
+                    <label for="client-name" class="block text-sm font-semibold text-nude-ink mb-1.5">Il tuo nome</label>
+                    <input id="client-name" type="text" placeholder="Es. Giulia"
+                           class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-nude text-sm text-nude-ink focus:outline-none focus:border-nude-deep">
+                </div>
+
+                <div>
+                    <label for="client-date" class="block text-sm font-semibold text-nude-ink mb-1.5">Giorno e ora che preferisci</label>
+                    <input id="client-date" type="text" placeholder="Es. Venerdì alle 16:00"
+                           class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-nude text-sm text-nude-ink focus:outline-none focus:border-nude-deep">
+                </div>
+
+                <div>
+                    <label for="client-notes" class="block text-sm font-semibold text-nude-ink mb-1.5">Altro?</label>
+                    <textarea id="client-notes" rows="2" placeholder="Rimozione, dettagli o foto di riferimento..."
+                              class="w-full px-4 py-3 rounded-2xl bg-cream/70 border border-nude text-sm text-nude-ink focus:outline-none focus:border-nude-deep resize-none"></textarea>
+                </div>
+
+                <div>
+                    <p class="text-sm font-semibold text-nude-ink mb-1.5">Il tuo messaggio</p>
+                    <div id="live-message-preview"
+                         class="w-full px-4 py-3.5 rounded-2xl bg-nude-soft/65 border border-nude text-sm text-nude-ink whitespace-pre-line leading-relaxed"></div>
+                </div>
+
+                <button type="submit"
+                        class="w-full py-4 px-6 rounded-full bg-nude-ink text-ivory text-sm font-semibold shadow-md hover:bg-nude-deep transition-colors flex items-center justify-center gap-2">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>Invia su WhatsApp</span>
+                </button>
+            </form>
+
+            <div id="booking-status" class="hidden mt-4 p-4 rounded-2xl bg-white border border-nude text-center text-xs text-nude-ink">
+                Messaggio pronto! <a id="wa-fallback-link" href="#" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-nude-deep">Apri WhatsApp</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Numero WhatsApp reale di Chiara (prefisso internazionale senza +)
+        const WHATSAPP_NUMBER = '393331052144';
+
+        const PRESETS = [
+            { id: 'ciliegia', name: 'Ciliegia', photo: 'IMG_4684.webp', base: '#A62639', accent: '#FAF7F3', cherry: true },
+            { id: 'rosa', name: 'Rosa Shocking', photo: 'IMG_4663.jpg', base: '#C97B84', accent: '#F7E6E9', cherry: false },
+            { id: 'french', name: 'French Napoli', photo: 'IMG_4663.jpg', base: '#E9D8CE', accent: '#FFFFFF', cherry: false },
+            { id: 'fiocchi', name: 'Fiocchi', photo: 'IMG_4661.jpg', base: '#DFC7B8', accent: '#9C7F6B', cherry: false },
+            { id: 'leopardato', name: 'Leopardato', photo: 'IMG_4662.jpg', base: '#B58963', accent: '#2D2522', cherry: false },
+            { id: 'lime', name: 'Lime 3D', photo: 'IMG_4660.jpg', base: '#9EB384', accent: '#FAF7F3', cherry: false }
+        ];
+
+        const MENU_ACRYLIC = [
+            { id: 'acr-s', name: 'Acrilico S', price: 15 },
+            { id: 'acr-m', name: 'Acrilico M', price: 15 },
+            { id: 'acr-l', name: 'Acrilico L', price: 20 },
+            { id: 'acr-xl', name: 'Acrilico XL', price: 20 },
+            { id: 'acr-xxl', name: 'Acrilico XXL', price: 20 }
+        ];
+
+        const MENU_DUALFORM = [
+            { id: 'df-s', name: 'Acrilico dual form S', price: 15 },
+            { id: 'df-m', name: 'Acrilico dual form M', price: 15 },
+            { id: 'df-l', name: 'Acrilico dual form L', price: 20 },
+            { id: 'df-xl', name: 'Acrilico dual form XL', price: 20 },
+            { id: 'df-xxl', name: 'Acrilico dual form XXL', price: 25 }
+        ];
+
+        const MENU_OTHER = [
+            { id: 'semi-perm', name: 'Semi permanente', price: 10 },
+            { id: 'cop-gel', name: 'Copertura in gel', price: 15 }
+        ];
+
+        const MENU_NAILART = [
+            { id: 'na-french', name: 'French tip', price: 2 },
+            { id: 'na-chrome', name: 'Chrome', price: 5 },
+            { id: 'na-lineart', name: 'Line art', price: 5 },
+            { id: 'na-blooming', name: 'Blooming gel', price: 2 },
+            { id: 'na-charm', name: 'Charm', price: 5 },
+            { id: 'na-zebra', name: 'Zebra print', price: 2 },
+            { id: 'na-leopard', name: 'Leopardato', price: 2 },
+            { id: 'na-stars', name: 'Stars/flowers', price: 5 }
+        ];
+
+        function getAllMenuItems() {
+            return [...MENU_ACRYLIC, ...MENU_DUALFORM, ...MENU_OTHER, ...MENU_NAILART];
+        }
+
+        const PHOTO_KEYS = ['IMG_4684.webp', 'IMG_4663.jpg', 'IMG_4662.jpg', 'IMG_4660.jpg', 'IMG_4659.jpg', 'IMG_4661.jpg'];
+        const uploadedPhotos = {};
+        const generatedArtCache = {};
+
+        const state = {
+            shape: 'Mandorla',
+            length: 'Media',
+            presetId: 'ciliegia',
+            handFlipped: false,
+            selectedServices: new Set(),
+            fingerOverrides: {}
+        };
+
+        // Genera 6 illustrazioni nail art su canvas ad alta risoluzione (data URI)
+        function generateNailArtDataUrl(key) {
+            if (generatedArtCache[key]) return generatedArtCache[key];
+
+            const canvas = document.createElement('canvas');
+            canvas.width = 640;
+            canvas.height = 800;
+            const ctx = canvas.getContext('2d');
+
+            const drawNail = (x, y, w, h, fill, drawDetail) => {
+                ctx.save();
+                ctx.beginPath();
+                ctx.roundRect(x, y, w, h, [w * 0.45, w * 0.45, 16, 16]);
+                ctx.fillStyle = fill;
+                ctx.fill();
+                ctx.lineWidth = 5;
+                ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+                ctx.stroke();
+                ctx.clip();
+                if (drawDetail) drawDetail(x, y, w, h);
+                ctx.restore();
+            };
+
+            const drawBackground = (c1, c2) => {
+                const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+                grad.addColorStop(0, c1);
+                grad.addColorStop(1, c2);
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            };
+
+            if (key === 'IMG_4684.webp') {
+                // Chrome Croce bianca/nera
+                drawBackground('#F7F2EC', '#E5D8CA');
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 92 + i * 122;
+                    const y = 150 + (i === 1 || i === 2 ? -24 : 18);
+                    drawNail(x, y, 96, 430, '#FAF8F5', (nx, ny, nw, nh) => {
+                        ctx.strokeStyle = '#6B8CAE';
+                        ctx.lineWidth = 4;
+                        ctx.beginPath();
+                        ctx.moveTo(nx + 12, ny + 80);
+                        ctx.quadraticCurveTo(nx + nw, ny + 180, nx + 18, ny + 310);
+                        ctx.stroke();
+                        if (i === 2) {
+                            ctx.fillStyle = '#242124';
+                            ctx.fillRect(nx + nw * 0.42, ny + 130, 14, 150);
+                            ctx.fillRect(nx + 18, ny + 175, nw - 36, 14);
+                        }
+                        if (i === 1) {
+                            ctx.strokeStyle = '#242124';
+                            ctx.lineWidth = 8;
+                            ctx.beginPath();
+                            ctx.arc(nx + nw / 2, ny + 210, 26, 0, Math.PI * 2);
+                            ctx.stroke();
+                        }
+                    });
+                });
+            } else if (key === 'IMG_4663.jpg') {
+                // French 3D Rosa
+                drawBackground('#F9EFEA', '#EAD6CE');
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 96 + i * 120;
+                    const y = 140 + (i % 2) * 26;
+                    drawNail(x, y, 94, 440, '#E7B9C0', (nx, ny, nw, nh) => {
+                        ctx.fillStyle = '#FFFFFF';
+                        ctx.beginPath();
+                        ctx.moveTo(nx, ny + nh - 125);
+                        ctx.quadraticCurveTo(nx + nw / 2, ny + nh - 185, nx + nw, ny + nh - 125);
+                        ctx.lineTo(nx + nw, ny + nh);
+                        ctx.lineTo(nx, ny + nh);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.fillStyle = '#FAF7F3';
+                        ctx.beginPath();
+                        ctx.arc(nx + nw * 0.72, ny + nh - 90, 12, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                });
+            } else if (key === 'IMG_4662.jpg') {
+                // Ciliegia / Pop
+                drawBackground('#F8F2E8', '#EADBC8');
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 92 + i * 122;
+                    const y = 155 + (i % 2) * 20;
+                    drawNail(x, y, 96, 420, '#F3D8CC', (nx, ny, nw, nh) => {
+                        ctx.fillStyle = i % 2 === 0 ? '#FAF7F3' : '#B58963';
+                        ctx.fillRect(nx, ny + nh - 140, nw, 140);
+                        ctx.fillStyle = '#A62639';
+                        ctx.beginPath();
+                        ctx.arc(nx + 34, ny + nh - 165, 16, 0, Math.PI * 2);
+                        ctx.arc(nx + 64, ny + nh - 152, 16, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                });
+            } else if (key === 'IMG_4660.jpg') {
+                // Verde Neon 3D
+                drawBackground('#EEF2EA', '#DCE6D5');
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 94 + i * 120;
+                    const y = 148 + (i % 2) * 22;
+                    drawNail(x, y, 95, 425, '#89D93B', (nx, ny, nw, nh) => {
+                        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+                        ctx.beginPath();
+                        ctx.arc(nx + 32, ny + 140, 20, 0, Math.PI * 2);
+                        ctx.arc(nx + 62, ny + 260, 16, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+                });
+            } else if (key === 'IMG_4659.jpg') {
+                // Color Block / Pastel
+                drawBackground('#FAF5F0', '#ECE1D7');
+                const colors = ['#F49AC2', '#8ECAE6', '#FFB703', '#E7B9C0'];
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 94 + i * 120;
+                    const y = 152 + (i % 2) * 20;
+                    drawNail(x, y, 95, 425, '#E9C6C9', (nx, ny, nw, nh) => {
+                        ctx.fillStyle = colors[i];
+                        ctx.fillRect(nx, ny + nh - 115, nw, 115);
+                    });
+                });
+            } else {
+                // Plaid / Fiocco (IMG_4661.jpg)
+                drawBackground('#F7EFEA', '#E6D6CC');
+                [0, 1, 2, 3].forEach((i) => {
+                    const x = 94 + i * 120;
+                    const y = 150 + (i % 2) * 22;
+                    drawNail(x, y, 95, 425, '#E4C9BE', (nx, ny, nw, nh) => {
+                        if (i === 2) {
+                            ctx.strokeStyle = '#2D2522';
+                            ctx.lineWidth = 6;
+                            ctx.beginPath();
+                            ctx.moveTo(nx + 28, ny);
+                            ctx.lineTo(nx + 28, ny + nh);
+                            ctx.moveTo(nx + 66, ny);
+                            ctx.lineTo(nx + 66, ny + nh);
+                            ctx.stroke();
+                            ctx.strokeStyle = '#A62639';
+                            ctx.beginPath();
+                            ctx.moveTo(nx, ny + 180);
+                            ctx.lineTo(nx + nw, ny + 180);
+                            ctx.stroke();
+                        } else {
+                            ctx.fillStyle = '#FAF7F3';
+                            ctx.fillRect(nx, ny + nh - 95, nw, 95);
+                        }
+                    });
+                });
+            }
+
+            // Etichetta discreta in basso
+            ctx.fillStyle = 'rgba(45, 37, 34, 0.72)';
+            ctx.font = '600 22px sans-serif';
+            ctx.fillText('Nailzz by Chiaa', 36, canvas.height - 34);
+
+            const dataUrl = canvas.toDataURL('image/png');
+            generatedArtCache[key] = dataUrl;
+            return dataUrl;
+        }
+
+        function applyPhotoSources() {
+            document.querySelectorAll('img[data-photo-key]').forEach((img) => {
+                const key = img.dataset.photoKey;
+                const fallbackArt = generateNailArtDataUrl(key);
+
+                if (uploadedPhotos[key]) {
+                    img.onerror = null;
+                    img.src = uploadedPhotos[key];
+                    return;
+                }
+
+                const candidates = [`./${key}`, `./img/${key}`];
+                let i = 0;
+                img.onerror = () => {
+                    i += 1;
+                    if (i < candidates.length) {
+                        img.src = candidates[i];
+                    } else {
+                        img.onerror = null;
+                        img.src = fallbackArt;
+                    }
+                };
+                img.src = candidates[0];
+            });
+        }
+
+        // Upload foto locale via FileReader
+        const uploadInput = document.getElementById('photo-upload-input');
+        const uploadFeedback = document.getElementById('upload-feedback');
+        uploadInput.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            let count = 0;
+            files.forEach((file, idx) => {
+                const key = PHOTO_KEYS.find((k) => k.toLowerCase() === file.name.toLowerCase()) || PHOTO_KEYS[idx % PHOTO_KEYS.length];
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    uploadedPhotos[key] = ev.target.result;
+                    count += 1;
+                    applyPhotoSources();
+                    uploadFeedback.textContent = `Anteprima locale attiva per ${count} foto caricate.`;
+                };
+                reader.readAsDataURL(file);
+            });
+        });
+
+        // Rendering preset cards
+        const presetsContainer = document.getElementById('set-presets');
+        function renderPresets() {
+            presetsContainer.innerHTML = '';
+            PRESETS.forEach((preset) => {
+                const active = preset.id === state.presetId;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `p-2 rounded-2xl border text-left transition-all flex items-center gap-2.5 ${
+                    active ? 'bg-nude-ink text-ivory border-nude-ink shadow-sm' : 'bg-white text-nude-ink border-nude hover:bg-cream'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-4 h-4 rounded-full shrink-0 border border-white/60" style="background:${preset.base}"></span>
+                    <span class="text-xs font-semibold truncate">${preset.name}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    state.presetId = preset.id;
+                    state.fingerOverrides = {};
+                    const heroPhoto = document.getElementById('hero-photo');
+                    heroPhoto.dataset.photoKey = preset.photo;
+                    applyPhotoSources();
+                    renderPresets();
+                    renderHand();
+                    updateMessagePreview();
+                });
+                presetsContainer.appendChild(btn);
+            });
+        }
+
+        // Mano SVG interattiva dito per dito
+        const FINGERS = [
+            { id: 'pinky', x: 74, y: 112, w: 14 },
+            { id: 'ring', x: 98, y: 80, w: 16 },
+            { id: 'middle', x: 125, y: 62, w: 17 },
+            { id: 'index', x: 155, y: 80, w: 16 },
+            { id: 'thumb', x: 218, y: 146, w: 16, rot: 44 }
+        ];
+
+        function nailPath(x, y, w, h, shape) {
+            const half = w / 2;
+            const topY = y - h;
+            if (shape === 'Stiletto') {
+                return `M ${x - half} ${y} L ${x - half * 0.85} ${topY + 14} L ${x} ${topY - 6} L ${x + half * 0.85} ${topY + 14} L ${x + half} ${y} Z`;
+            }
+            if (shape === 'Quadrata') {
+                return `M ${x - half} ${y} L ${x - half} ${topY + 2} L ${x + half} ${topY + 2} L ${x + half} ${y} Z`;
+            }
+            if (shape === 'Coffin') {
+                return `M ${x - half} ${y} L ${x - half * 0.72} ${topY + 3} L ${x + half * 0.72} ${topY + 3} L ${x + half} ${y} Z`;
+            }
+            if (shape === 'Tonda') {
+                return `M ${x - half} ${y} Q ${x - half} ${topY - 4} ${x} ${topY - 4} Q ${x + half} ${topY - 4} ${x + half} ${y} Z`;
+            }
+            // Mandorla
+            return `M ${x - half} ${y} C ${x - half} ${topY + 10}, ${x - half * 0.45} ${topY}, ${x} ${topY - 2} C ${x + half * 0.45} ${topY}, ${x + half} ${topY + 10}, ${x + half} ${y} Z`;
+        }
+
+        function renderHand() {
+            const lengthMap = { Corta: 24, Media: 32, Lunga: 40, XL: 48 };
+            const h = lengthMap[state.length] || 32;
+            const currentPreset = PRESETS.find((p) => p.id === state.presetId) || PRESETS[0];
+            const layers = document.getElementById('nails-layer');
+            layers.innerHTML = '';
+
+            FINGERS.forEach((f, idx) => {
+                const overrideId = state.fingerOverrides[f.id];
+                const preset = PRESETS.find((p) => p.id === overrideId) || currentPreset;
+                const d = nailPath(f.x, f.y, f.w, h, state.shape);
+                const transform = f.rot ? `rotate(${f.rot} ${f.x} ${f.y})` : '';
+
+                const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+                if (transform) g.setAttribute('transform', transform);
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', d);
+                path.setAttribute('fill', preset.base);
+                path.setAttribute('stroke', '#FFFFFF');
+                path.setAttribute('stroke-width', '1.4');
+                g.appendChild(path);
+
+                if (preset.cherry && idx % 2 === 1) {
+                    const c1 = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    c1.setAttribute('cx', f.x - 2.5);
+                    c1.setAttribute('cy', f.y - h * 0.42);
+                    c1.setAttribute('r', '2.4');
+                    c1.setAttribute('fill', '#FAF7F3');
+                    g.appendChild(c1);
+                }
+
+                g.addEventListener('click', () => {
+                    const nextIdx = (PRESETS.findIndex((p) => p.id === preset.id) + 1) % PRESETS.length;
+                    state.fingerOverrides[f.id] = PRESETS[nextIdx].id;
+                    renderHand();
+                    updateMessagePreview();
+                });
+
+                layers.appendChild(g);
+            });
+
+            document.getElementById('active-set-label').textContent = currentPreset.name;
+            document.getElementById('active-set-dot').style.background = currentPreset.base;
+            document.getElementById('interactive-hand').classList.toggle('hand-flipped', state.handFlipped);
+        }
+
+        // Menu interattivo con '+'
+        function renderMenuSection(containerId, items) {
+            const el = document.getElementById(containerId);
+            el.innerHTML = '';
+            items.forEach((item) => {
+                const selected = state.selectedServices.has(item.id);
+                const row = document.createElement('div');
+                row.className = 'py-3 flex items-center justify-between gap-3';
+                row.innerHTML = `
+                    <span class="text-sm font-medium text-nude-ink">${item.name}</span>
+                    <div class="flex items-center gap-3">
+                        <span class="font-display font-bold text-nude-ink">${item.price}€</span>
+                        <button type="button" aria-label="${selected ? 'Rimuovi' : 'Aggiungi'} ${item.name}"
+                                class="w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
+                                    selected ? 'bg-nude-ink text-ivory border-nude-ink' : 'bg-white text-nude-ink border-nude hover:bg-cream'
+                                }">
+                            <i data-lucide="${selected ? 'check' : 'plus'}" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                row.querySelector('button').addEventListener('click', () => {
+                    if (state.selectedServices.has(item.id)) {
+                        state.selectedServices.delete(item.id);
+                    } else {
+                        state.selectedServices.add(item.id);
+                    }
+                    renderAllMenu();
+                    updateMessagePreview();
+                });
+                el.appendChild(row);
+            });
+        }
+
+        function renderAllMenu() {
+            renderMenuSection('menu-acrylic', MENU_ACRYLIC);
+            renderMenuSection('menu-dualform', MENU_DUALFORM);
+            renderMenuSection('menu-other', MENU_OTHER);
+            renderMenuSection('menu-nailart', MENU_NAILART);
+            lucide.createIcons();
+
+            const all = getAllMenuItems();
+            const chosen = all.filter((i) => state.selectedServices.has(i.id));
+            const total = chosen.reduce((acc, i) => acc + i.price, 0);
+            document.getElementById('selected-services-count').textContent =
+                `${chosen.length} ${chosen.length === 1 ? 'servizio selezionato' : 'servizi selezionati'}`;
+            document.getElementById('selected-services-total').textContent = `${total}€`;
+        }
+
+        // Anteprima live messaggio WhatsApp
+        function buildWhatsappMessage() {
+            const preset = PRESETS.find((p) => p.id === state.presetId) || PRESETS[0];
+            const all = getAllMenuItems();
+            const chosenItems = all.filter((i) => state.selectedServices.has(i.id));
+            const chosen = chosenItems.map((i) => `${i.name} (${i.price}€)`);
+            const total = chosenItems.reduce((acc, i) => acc + i.price, 0);
+            const name = document.getElementById('client-name').value.trim();
+            const date = document.getElementById('client-date').value.trim();
+            const notes = document.getElementById('client-notes').value.trim();
+
+            const parts = [preset.name, state.shape.toLowerCase(), state.length.toLowerCase()];
+            if (chosen.length) parts.push(chosen.join(', '));
+
+            let msg = `Ciao Chiara!\nVorrei: ${parts.join(', ')}`;
+            if (chosenItems.length) msg += `\nTotale stimato: ${total}€`;
+            if (name) msg += `\nNome: ${name}`;
+            if (date) msg += `\nGiorno/ora: ${date}`;
+            if (notes) msg += `\nAltro: ${notes}`;
+            return msg;
+        }
+
+        function updateMessagePreview() {
+            document.getElementById('live-message-preview').textContent = buildWhatsappMessage();
+        }
+
+        // Event listeners filtri e form
+        document.querySelectorAll('#shape-filters .pill-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#shape-filters .pill-chip').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.shape = btn.dataset.shape;
+                renderHand();
+                updateMessagePreview();
+            });
+        });
+
+        document.querySelectorAll('#length-filters .pill-chip').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#length-filters .pill-chip').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.length = btn.dataset.length;
+                renderHand();
+                updateMessagePreview();
+            });
+        });
+
+        document.querySelectorAll('.mini-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                const pid = card.dataset.preset;
+                const found = PRESETS.find((p) => p.id === pid);
+                if (!found) return;
+                state.presetId = found.id;
+                state.fingerOverrides = {};
+                document.getElementById('hero-photo').dataset.photoKey = found.photo;
+                applyPhotoSources();
+                renderPresets();
+                renderHand();
+                updateMessagePreview();
+                document.getElementById('set-builder').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        document.getElementById('flip-hand-btn').addEventListener('click', () => {
+            state.handFlipped = !state.handFlipped;
+            renderHand();
+        });
+
+        ['client-name', 'client-date', 'client-notes'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', updateMessagePreview);
+        });
+
+        document.getElementById('booking-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const text = encodeURIComponent(buildWhatsappMessage());
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+            const statusEl = document.getElementById('booking-status');
+            const fallbackLink = document.getElementById('wa-fallback-link');
+            fallbackLink.href = url;
+            statusEl.classList.remove('hidden');
+            window.open(url, '_blank', 'noopener,noreferrer');
+        });
+
+        // Init
+        applyPhotoSources();
+        renderPresets();
+        renderHand();
+        renderAllMenu();
+        updateMessagePreview();
+        lucide.createIcons();
+    </script>
+</body>
+</html>
